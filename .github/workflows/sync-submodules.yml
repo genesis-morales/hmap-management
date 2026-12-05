@@ -1,0 +1,33 @@
+name: Review submodule updates
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Report current and upstream revisions
+        shell: bash
+        run: |
+          git submodule update --init --remote -- backend frontend
+          {
+            printf '| Component | Recorded commit | Upstream main |\n'
+            printf '| --- | --- | --- |\n'
+            for component in backend frontend; do
+              recorded=$(git rev-parse "HEAD:$component")
+              upstream=$(git -C "$component" rev-parse HEAD)
+              printf '| %s | %s | %s |\n' "$component" "$recorded" "$upstream"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
