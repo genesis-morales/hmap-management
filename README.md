@@ -50,7 +50,7 @@ cd hmap-management
 
 For an existing clone, check out the revisions recorded by the central repository with `git submodule update --init --recursive`.
 
-Create a dedicated local PostgreSQL database. In `backend/`, copy `.env.example` to `.env` and set `DATABASE_URL` (a JDBC URL), `DATABASE_USERNAME` and `DATABASE_PASSWORD`. Set a generated `JWT_SECRET` in the backend terminal's environment to override the development default. Configure a test SMTP service if you need to exercise email. The default `dev` profile uses port 8080 and runs the Flyway migrations on startup.
+Create a dedicated local PostgreSQL database. In `backend/`, copy `.env.example` to `.env` and set `DATABASE_URL` (a JDBC URL), `DATABASE_USERNAME` and `DATABASE_PASSWORD`. Set a generated `JWT_SECRET` of at least 32 bytes in the backend terminal's environment. Configure a test SMTP service if you need to exercise email. The default `dev` profile uses port 8080 and runs the Flyway migrations on startup.
 
 Start the API from the root of the clone.
 
@@ -80,7 +80,7 @@ git submodule update --init --remote -- backend frontend
 git diff --submodule=log
 ```
 
-Each central commit pins an exact backend and frontend revision. The sync workflow can advance both pins in a single commit. See the [maintainer guide](docs/submodule-maintenance.md) for scheduling and permissions.
+Each central commit pins an exact backend and frontend revision. The manual workflow reports candidate revisions for pull-request review. See the [maintainer guide](docs/submodule-maintenance.md) for the update process.
 
 ## Testing
 
@@ -102,4 +102,4 @@ The integration and browser suites can create or change records. Use an isolated
 
 **Génesis Morales** · Computer Engineering, Universidad Estatal a Distancia (UNED), Costa Rica. [GitHub profile](https://github.com/genesis-morales)
 
-This repository includes the [MIT license](LICENSE).
+This repository includes the [MIT license](LICENSE). The [Render security guide](docs/render-security-check.md) covers operational verification.
