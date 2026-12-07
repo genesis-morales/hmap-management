@@ -62,7 +62,7 @@ The component guides cover browser installation, fixture accounts, and the test 
 ## Deployments
 
 - Vercel hosts the web application. [Hotel Manuel Antonio Park](https://hmap-front.vercel.app/)
-- Render hosts the Dockerized API. [Public health endpoint](https://hmap-api.onrender.com/actuator/health) · [Render security checks](docs/render-security-check.md)
+- The API is packaged with Docker for Render. [Render service definition](https://github.com/genesis-morales/hmap-api/blob/main/render.yaml) · [Render security checks](docs/render-security-check.md)
 
 ## Author and license
 
